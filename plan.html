@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아바타 꾸미기 기획서</title>
+<meta name="author" content="뚜지">
+<link rel="icon" href="icon-192.png">
+<style>
+/* 게임 기획서: 크림색 종이, 자두색 글자, 분홍과 버터 노랑 강조. 표지는 게임의 마을처럼 하늘과 풀밭 */
+@font-face{font-family:Jua;src:url(jua.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff3f6,#1d151c);--paper:light-dark(#fffdf9,#2a2029);--ink:light-dark(#4f3341,#f8e9f0);--dim:light-dark(#7d5a69,#c9a9b8);--line:light-dark(#f0d9e0,#4a3645);--pink:#ff9fb8;--yellow:#ffe08a;--th:light-dark(#ffeaf0,#3a2a37);--no:light-dark(#b8335c,#ff9fb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.hero{background:linear-gradient(#c5ebfb 0 66%,#b7e3a0 66% 84%,#fdebca 84%);color:#4f3341;padding:44px 20px 56px}
+.hero div{max-width:960px;margin:0 auto}
+.hero h1{font:400 clamp(44px,9vw,76px)/1.05 Jua,sans-serif;color:#fff;margin:0 0 12px;-webkit-text-stroke:11px #6b4655;paint-order:stroke fill}
+.hero p{margin:0;font-size:18px;max-width:38em}
+.meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.meta span{background:#fffdf9;border:2px solid #6b4655;border-radius:999px;padding:3px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav div{max-width:960px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:4px 10px;border-radius:10px;background:var(--th)}
+main{max-width:960px;margin:0 auto;padding:8px 16px 40px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
+h2{margin:0 0 10px;font:400 27px/1.3 Jua,sans-serif}
+h2 small{color:var(--no);font-size:18px;margin-right:8px}
+h3{margin:18px 0 6px;font:400 19px/1.4 Jua,sans-serif}
+p{margin:8px 0}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--th)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.flow b{background:var(--yellow);color:#4f3341;border-radius:12px;padding:6px 12px}.flow i{font-style:normal;color:var(--dim)}
+.note{color:var(--dim);font-size:14px}
+.pic{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start}.pic img{width:100%;border-radius:12px;border:1px solid var(--line)}
+ul{padding-left:22px;margin:8px 0}
+footer{text-align:center;color:var(--dim);font-size:14px;padding:20px}
+@media(max-width:600px){.pic{grid-template-columns:1fr}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+<h1>아바타 꾸미기</h1>
+<p>아바타와 집을 꾸미고, 길에서 만난 유기묘와 유기견을 가족으로 맞이하는 게임 기획서예요.</p>
+<div class="meta"><span>만든이 뚜지</span><span>버전 <b>261226.01</b></span><span>작성일 <b>2026년 12월 26일</b></span></div>
+</div></header>
+<nav><div class="scroll"><a href="#idea">처음 아이디어</a><a href="#flow">게임 흐름</a><a href="#map">마을</a><a href="#item">물건과 가격</a><a href="#money">돈</a><a href="#mission">랜덤 미션</a><a href="#pet">동물 가족</a><a href="#make">리폼과 미용실</a><a href="#out">집 밖 꾸미기</a><a href="#ctrl">조작법</a><a href="#tech">만드는 방법</a></div></nav>
+<main>
+
+<section id="idea"><h2><small>1</small>처음 아이디어</h2>
+<div class="pic"><img src="docs/plan-note-1.jpg" alt="뚜지가 휴대폰 메모에 적은 아바타 꾸미기 첫 규칙 18가지"><div>
+<p>뚜지가 휴대폰 메모에 적은 첫 규칙 18가지예요. 지금 게임은 이 규칙에서 시작해서, 해 보면서 바꾸고 더했어요.</p>
+<ul>
+<li>아바타(여자아이)를 꾸미는 게임이고 이름은 "아바타 꾸미기"</li>
+<li>내 집 양쪽에 소품 가게와 옷 가게, 그리고 상점과 작업실</li>
+<li>처음 돈은 50,000원</li>
+<li>소품 9가지와 옷 5가지, 정해진 가격</li>
+<li>필요 없는 물건은 상점에 팔아서 돈을 얻기</li>
+<li>유기묘와 유기견이 나타나고 간식으로 길들이기</li>
+<li>옷, 가방, 소품을 리폼하고 동물 집 짓기</li>
+</ul></div></div>
+</section>
+
+<section id="flow"><h2><small>2</small>게임 흐름</h2>
+<div class="flow"><b>이름 짓기</b><i>→</i><b>랜덤 미션</b><i>→</i><b>돈 벌기</b><i>→</i><b>사고 꾸미기</b><i>→</i><b>길에서 동물 만나기</b><i>→</i><b>가족 되기</b><i>→</i><b>함께 산책</b></div>
+<p>혼자 하는 게임이에요. 시간 제한과 벌칙이 없어서 하고 싶은 것부터 천천히 하면 돼요.</p>
+<p><b>한 번 산 것은 몇 번이든 무료</b>로 다시 써요. 가구와 정원 소품은 여러 개 놓고, 동물 옷 하나를 여러 동물이 함께 입어요. 먹어 없어지는 간식과 새로 짓는 동물 집만 그때마다 돈이 들어요.</p>
+</section>
+
+<section id="map"><h2><small>3</small>마을</h2>
+<p>화면 9개 크기의 마을이에요. 아바타가 걸으면 화면이 따라 움직여요. 작은 지도를 누르면 원하는 곳으로 바로 가요.</p><div class="scroll"><table>
+<tr><th>곳</th><th>하는 일</th></tr>
+<tr><td>내 집</td><td>방 꾸미기, 코디 저장, 머리 바꾸기, 저금, 낮과 밤 바꾸기</td></tr>
+<tr><td>소품 가게</td><td>소품 9가지 사기</td></tr>
+<tr><td>옷 가게</td><td>옷 5가지 입어 보고 사기</td></tr>
+<tr><td>미용실</td><td>머리 모양, 염색, 머리 장식</td></tr>
+<tr><td>상점</td><td>물건 팔기, 동물 간식과 동물 용품 사기</td></tr>
+<tr><td>작업실</td><td>리폼, 동물 집 짓기</td></tr>
+<tr><td>우리 집 마당</td><td>동물 집 4채까지. 가족 동물이 돌아다녀요</td></tr>
+<tr><td>꽃밭, 놀이터, 분수 광장, 숲길</td><td>미션과 산책을 하는 곳. 분수 광장에 미션 게시판이 있어요</td></tr>
+</table></div>
+</section>
+
+<section id="item"><h2><small>4</small>물건과 가격</h2>
+<h3>소품 (디자인 8가지씩)</h3><div class="scroll"><table>
+<tr><th>소품</th><th>가격</th><th>쓰임새</th></tr>
+<tr><td>가방</td><td>100원</td><td>메고 다녀요</td></tr>
+<tr><td>지갑</td><td>200원</td><td>번 돈과 쓴 돈 기록</td></tr>
+<tr><td>옷장</td><td>300원</td><td>코디를 3벌까지 저장</td></tr>
+<tr><td>화장대</td><td>400원</td><td>머리 모양과 색 바꾸기</td></tr>
+<tr><td>화장품</td><td>500원</td><td>볼과 입술 색</td></tr>
+<tr><td>금고</td><td>600원</td><td>저금 목표 정하고 모으기</td></tr>
+<tr><td>침대</td><td>700원</td><td>누우면 낮과 밤이 바뀜</td></tr>
+<tr><td>베개</td><td>800원</td><td>침대 꾸미기</td></tr>
+<tr><td>이불</td><td>900원</td><td>침대 꾸미기</td></tr>
+</table></div><h3>옷 (디자인 6가지씩)</h3><div class="scroll"><table>
+<tr><th>옷</th><th>가격</th></tr>
+<tr><td>원피스</td><td>300원</td></tr>
+<tr><td>코트</td><td>600원</td></tr>
+<tr><td>한복</td><td>900원</td></tr>
+<tr><td>츄리닝</td><td>1,200원</td></tr>
+<tr><td>재킷</td><td>1,500원</td></tr>
+</table></div><h3>동물 용품 (디자인 4가지씩)</h3><div class="scroll"><table>
+<tr><th>종류</th><th>가격</th></tr>
+<tr><td>옷: 티셔츠 · 후드티 · 우비 · 한복 · 망토</td><td>200 · 300 · 400 · 500 · 600원</td></tr>
+<tr><td>소품: 리본 · 방울 목걸이 · 모자 · 산책줄 · 장난감 · 방석</td><td>100 · 200 · 300 · 400 · 500 · 600원</td></tr>
+</table></div>
+</section>
+
+<section id="money"><h2><small>5</small>돈</h2>
+<p>처음 돈은 <b>50,000원</b>이에요. 용돈은 없고, 랜덤 미션으로 벌어요.</p><div class="scroll"><table>
+<tr><th>팔 때</th><th>받는 돈</th></tr>
+<tr><td>그대로 팔기</td><td>산 값의 50%</td></tr>
+<tr><td>리폼해서 팔기</td><td>산 값의 80%. 원래 가격보다 싸요</td></tr>
+</table></div><p>리폼은 돈벌이보다 나만의 물건을 만드는 재미예요.</p>
+</section>
+
+<section id="mission"><h2><small>6</small>랜덤 미션</h2>
+<p>한 번에 3개가 랜덤으로 나와요. 하나를 끝내면 새 미션이 나오고, 마음에 안 들면 바꿀 수 있어요. 돈이 0원이어도 할 수 있어요.</p><div class="scroll"><table>
+<tr><th>미션</th><th>하는 방법</th><th>돈</th></tr>
+<tr><td>동전 줍기</td><td>길에 떨어진 동전 10개 줍기</td><td>300원</td></tr>
+<tr><td>화분에 물 주기</td><td>시든 화분 5개에 꽃 피우기</td><td>300원</td></tr>
+<tr><td>분리수거</td><td>쓰레기 8개를 알맞은 통에 넣기</td><td>400원</td></tr>
+<tr><td>사진 찍기</td><td>정해진 곳에서 포즈 고르고 찰칵</td><td>400원</td></tr>
+<tr><td>편지 배달</td><td>건물 3곳에 편지 전하기</td><td>500원</td></tr>
+<tr><td>잃어버린 물건 찾기</td><td>반짝이는 곳 찾기</td><td>500원</td></tr>
+<tr><td>옷 정리</td><td>같은 색 옷 세 벌씩 모으기</td><td>500원</td></tr>
+<tr><td>동물 목욕</td><td>거품 내고 헹구기</td><td>500원</td></tr>
+<tr><td>소품 짝 맞추기</td><td>같은 그림 카드 찾기</td><td>600원</td></tr>
+<tr><td>동물 산책</td><td>동물과 세 곳 들르기</td><td>600원</td></tr>
+<tr><td>코디 부탁</td><td>손님이 말한 옷 입고 보여 주기</td><td>700원</td></tr>
+<tr><td>리폼 주문</td><td>손님 옷을 부탁한 색과 무늬로 바꾸기</td><td>800원</td></tr>
+</table></div>
+</section>
+
+<section id="pet"><h2><small>7</small>동물 가족</h2>
+<ul>
+<li><b>고양이 5종:</b> 치즈, 고등어, 삼색, 턱시도, 하양</li>
+<li><b>강아지 6종:</b> 누렁이, 흰둥이, 검둥이, 바둑이, 푸들, 웰시코기</li>
+<li>길, 꽃밭, 놀이터 등 마을 어디서나 나타나 자유롭게 돌아다녀요.</li>
+<li>간식(통조림, 츄르, 개껌)은 모두 200원이고 마음이 한 칸씩 차요. <b>다섯 번</b> 주면 가족이 되고 이름을 지어 줘요.</li>
+<li>산책은 한 마리나 두 마리와 함께 해요.</li>
+<li>동물 집은 한 채에 5,000원, <b>최대 3마리</b>가 들어가요. 고양이 집과 강아지 집을 두 채씩 지을 수 있고, 동물을 넣고 나오게 해요.</li>
+<li>동물은 아프거나 죽지 않아요. 채운 마음은 줄지 않아요.</li>
+</ul>
+</section>
+
+<section id="make"><h2><small>8</small>리폼과 미용실</h2>
+<div class="scroll"><table>
+<tr><th>하는 일</th><th>고를 수 있는 것</th><th>돈</th></tr>
+<tr><td>염색</td><td>빨강, 주황, 노랑, 초록, 하늘, 남색, 보라, 분홍, 하양 (9가지)</td><td>100원</td></tr>
+<tr><td>무늬</td><td>줄무늬, 물방울, 체크, 꽃</td><td>200원</td></tr>
+<tr><td>장식</td><td>리본, 단추, 레이스, 별</td><td>300원</td></tr>
+<tr><td>머리 모양</td><td>13가지 (7가지는 처음부터 무료)</td><td>500원</td></tr>
+<tr><td>머리 염색</td><td>16가지 (8가지는 처음부터 무료)</td><td>300원</td></tr>
+<tr><td>머리 장식</td><td>핀 5가지, 티아라, 고양이 · 토끼 머리띠</td><td>300원</td></tr>
+</table></div><p class="note">한 번 산 색, 무늬, 장식, 머리는 계속 무료예요.</p>
+</section>
+
+<section id="out"><h2><small>9</small>집 밖 꾸미기</h2>
+<p>우리 집 <b>우체통</b>을 누르면 열려요. 고르면 그림에서 미리 볼 수 있고, "꾸미기"를 눌러야 돈이 나가요.</p><div class="scroll"><table>
+<tr><th>곳</th><th>바꿀 수 있는 것</th><th>돈</th></tr>
+<tr><td>지붕</td><td>모양 4가지(세모, 둥근, 고양이, 성), 색, 무늬, 장식</td><td>300 ~ 1,000원</td></tr>
+<tr><td>벽</td><td>색, 무늬, 장식(깃발, 꼬마전구, 꽃 덩굴, 큰 리본)</td><td>300 ~ 500원</td></tr>
+<tr><td>창문</td><td>모양 5가지, 창틀, 커튼, 창가 장식, 스티커. 방 안 창문도 같이 바뀌어요</td><td>200 ~ 300원</td></tr>
+<tr><td>문</td><td>색, 그림</td><td>200원</td></tr>
+<tr><td>울타리와 우체통</td><td>색, 그림</td><td>200 ~ 300원</td></tr>
+<tr><td>꽃</td><td>꽃 화분, 튤립, 코스모스, 해바라기, 장미, 수국</td><td>200 ~ 400원</td></tr>
+<tr><td>정원 소품</td><td>바람개비, 풍선, 모양 나무, 버섯 조명, 정원 등, 동물 인형, 벤치, 눈사람, 파라솔 탁자, 작은 분수, 꽃 아치</td><td>300 ~ 1,200원</td></tr>
+</table></div><p>정원 소품은 20개까지 놓고, 그림에서 끌어서 자리를 옮겨요. 밤에는 전구와 등이 켜져요.</p>
+</section>
+
+<section id="ctrl"><h2><small>10</small>조작법</h2>
+<div class="scroll"><table>
+<tr><th>하고 싶은 것</th><th>휴대폰</th><th>컴퓨터</th></tr>
+<tr><td>걷기</td><td>가고 싶은 곳 누르기</td><td>누르기, W A S D, 방향키</td></tr>
+<tr><td>들어가기 · 만나기</td><td>누르기 또는 분홍 버튼</td><td>누르기, Enter, Space</td></tr>
+<tr><td>가구 · 정원 소품 옮기기</td><td>끌기</td><td>마우스로 끌기</td></tr>
+<tr><td>멀리 가기</td><td>작은 지도 누르기</td><td>작은 지도 누르기</td></tr>
+<tr><td>창 닫기</td><td>× 버튼</td><td>× 버튼, Esc</td></tr>
+</table></div>
+</section>
+
+<section id="tech"><h2><small>11</small>만드는 방법</h2>
+<ul>
+<li>웹게임이에요. 휴대폰과 컴퓨터 브라우저에서 설치 없이 하고, 앱으로 설치(PWA)하면 인터넷 없이도 돼요.</li>
+<li>그림은 모두 코드로 직접 그려요. 밝은 파스텔색으로 귀엽고 아기자기하게 해요.</li>
+<li>설정 › <b>전체 화면</b>: 주소창 없이 화면 가득 해요 (아이폰 사파리는 안 돼요).</li>
+<li>처음 화면과 설정의 <b>친구에게 공유</b>는 게임 주소(<code>https://avatar.ahza.app/</code>)의 QR코드와 주소 복사를 보여줘요. 내 아바타와 집, 동물 가족을 담은 <b>자랑 카드</b>도 만들어요.</li>
+<li>넓은 화면에서는 미리 보기 그림을 왼쪽, 메뉴를 오른쪽에 둬요. 그림이 메뉴를 가리지 않게 해요.</li>
+<li>저장은 이 기기의 브라우저에만 해요(키 <code>avatar-dress-up-v1</code>). 설정의 저장 코드로 다른 기기에 옮길 수 있어요. 개인 정보는 모으지 않아요.</li>
+<li>개발용(<code>dev/index.html</code>)에는 설정에 테스트 도구(돈, 간식, 동물 부르기, 낮밤, 미션)가 있어요.</li>
+</ul>
+</section>
+
+</main>
+<footer>만든이 뚜지 · 261226.01</footer>
+</body>
+</html>
